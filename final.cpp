@@ -2,7 +2,6 @@
 #include <math.h>
 #include <stdlib.h>
 
-//asdasdasds
 
 int console_x = 1350;
 int flag;
