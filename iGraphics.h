@@ -36,38 +36,42 @@ void iSpecialKeyboard(unsigned char);
 void iMouseMove(int, int);
 void iMouse(int button, int state, int x, int y);
 
-static void  __stdcall iA0(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[0])iAnimFunction[0]();}
-static void  __stdcall iA1(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[1])iAnimFunction[1]();}
-static void  __stdcall iA2(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[2])iAnimFunction[2]();}
-static void  __stdcall iA3(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[3])iAnimFunction[3]();}
-static void  __stdcall iA4(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[4])iAnimFunction[4]();}
-static void  __stdcall iA5(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[5])iAnimFunction[5]();}
-static void  __stdcall iA6(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[6])iAnimFunction[6]();}
-static void  __stdcall iA7(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[7])iAnimFunction[7]();}
-static void  __stdcall iA8(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[8])iAnimFunction[8]();}
-static void  __stdcall iA9(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[9])iAnimFunction[9]();}
+// static void  __stdcall iA0(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[0])iAnimFunction[0]();}
+// static void  __stdcall iA1(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[1])iAnimFunction[1]();}
+// static void  __stdcall iA2(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[2])iAnimFunction[2]();}
+// static void  __stdcall iA3(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[3])iAnimFunction[3]();}
+// static void  __stdcall iA4(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[4])iAnimFunction[4]();}
+// static void  __stdcall iA5(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[5])iAnimFunction[5]();}
+// static void  __stdcall iA6(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[6])iAnimFunction[6]();}
+// static void  __stdcall iA7(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[7])iAnimFunction[7]();}
+// static void  __stdcall iA8(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[8])iAnimFunction[8]();}
+// static void  __stdcall iA9(HWND,unsigned int, unsigned int, unsigned long){if(!iAnimPause[9])iAnimFunction[9]();}
+
+static void __stdcall iA0(HWND,unsigned int, UINT_PTR, unsigned long){if(!iAnimPause[0])iAnimFunction[0]();}
+static void __stdcall iA1(HWND,unsigned int, UINT_PTR, unsigned long){if(!iAnimPause[1])iAnimFunction[1]();}
+static void __stdcall iA2(HWND,unsigned int, UINT_PTR, unsigned long){if(!iAnimPause[2])iAnimFunction[2]();}
+static void __stdcall iA3(HWND,unsigned int, UINT_PTR, unsigned long){if(!iAnimPause[3])iAnimFunction[3]();}
+static void __stdcall iA4(HWND,unsigned int, UINT_PTR, unsigned long){if(!iAnimPause[4])iAnimFunction[4]();}
+static void __stdcall iA5(HWND,unsigned int, UINT_PTR, unsigned long){if(!iAnimPause[5])iAnimFunction[5]();}
+static void __stdcall iA6(HWND,unsigned int, UINT_PTR, unsigned long){if(!iAnimPause[6])iAnimFunction[6]();}
+static void __stdcall iA7(HWND,unsigned int, UINT_PTR, unsigned long){if(!iAnimPause[7])iAnimFunction[7]();}
+static void __stdcall iA8(HWND,unsigned int, UINT_PTR, unsigned long){if(!iAnimPause[8])iAnimFunction[8]();}
+static void __stdcall iA9(HWND,unsigned int, UINT_PTR, unsigned long){if(!iAnimPause[9])iAnimFunction[9]();}
 
 int iSetTimer(int msec, void (*f)(void))
 {
     int i = iAnimCount;
 
-    if(iAnimCount>=10){printf("Error: Maximum number of already timer used.\n");return -1;}
+    if(iAnimCount >= 10){printf("Error: Maximum number of timers already in use.\n"); return -1;}
 
     iAnimFunction[i] = f;
     iAnimDelays[i] = msec;
     iAnimPause[i] = 0;
 
-    if(iAnimCount == 0) SetTimer(0, 0, msec, iA0);
-    if(iAnimCount == 1) SetTimer(0, 0, msec, iA1);
-    if(iAnimCount == 2) SetTimer(0, 0, msec, iA2);
-    if(iAnimCount == 3) SetTimer(0, 0, msec, iA3);
-    if(iAnimCount == 4) SetTimer(0, 0, msec, iA4);
-
-    if(iAnimCount == 5) SetTimer(0, 0, msec, iA5);
-    if(iAnimCount == 6) SetTimer(0, 0, msec, iA6);
-    if(iAnimCount == 7) SetTimer(0, 0, msec, iA7);
-    if(iAnimCount == 8) SetTimer(0, 0, msec, iA8);
-    if(iAnimCount == 9) SetTimer(0, 0, msec, iA9);
+    // Array of timer callback functions to eliminate repetitive if-statements
+    static TIMERPROC timerCallbacks[10] = {iA0, iA1, iA2, iA3, iA4, iA5, iA6, iA7, iA8, iA9};
+    
+    SetTimer(0, 0, msec, timerCallbacks[i]);
     iAnimCount++;
 
     return iAnimCount-1;
