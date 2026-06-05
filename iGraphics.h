@@ -515,7 +515,7 @@ void mouseHandlerFF(int button, int state, int x, int y)
     glFlush();
 }
 
-void iInitialize(int width=500, int height=500, char *title="iGraphics")
+void iInitialize(int width=500, int height=500, const char *title="iGraphics")
 {
     iScreenHeight = height;
     iScreenWidth = width;
