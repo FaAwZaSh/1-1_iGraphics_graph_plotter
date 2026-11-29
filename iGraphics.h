@@ -517,6 +517,10 @@ void mouseHandlerFF(int button, int state, int x, int y)
 
 void iInitialize(int width=500, int height=500, const char *title="iGraphics")
 {
+    int argc = 1;
+    char* argv[1] = { (char*)"" };
+    glutInit(&argc, argv);
+    
     iScreenHeight = height;
     iScreenWidth = width;
 
